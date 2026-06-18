@@ -1174,7 +1174,41 @@
                 ]);
             } catch (e) { console.log('Seed error:', e); }
         }
-        async function loadAllData() { try { const _raw = await grist.docApi.fetchTable('Tasks'); TASK_COLS = new Set(Object.keys(_raw || {})); tasks = convertGristToRecords(_raw); } catch (e) { tasks = []; } try { team = convertGristToRecords(await grist.docApi.fetchTable('Team')); } catch (e) { team = []; } try { projects = convertGristToRecords(await grist.docApi.fetchTable('Projects')); } catch (e) { projects = []; } try { cycle = convertGristToRecords(await grist.docApi.fetchTable('Cycles')); } catch (e) { cycle = []; } gristReady = true; rebuildChildrenCache(); try { statusCfg = await TF.loadStatusConfig(grist, 'Tasks', 'statut', tasks.map(t => t && t.statut)); } catch (e) {} updateFilterMenus(); render(); }
+        async function loadAllData() {
+            try {
+                const _raw = await grist.docApi.fetchTable('Tasks');
+                TASK_COLS = new Set(Object.keys(_raw || {}));
+                tasks = convertGristToRecords(_raw);
+            } catch (e) {
+                tasks = [];
+            }
+            console.log("debug 1")
+            try {
+                team = convertGristToRecords(await grist.docApi.fetchTable('Team'));
+            } catch (e) {
+                team = [];
+            }
+            console.log("debug 2")
+            try {
+                projects = convertGristToRecords(await grist.docApi.fetchTable('Projects'));
+            } catch (e) {
+                projects = [];
+            }
+            console.log("debug 3")
+            try {
+                cycle = convertGristToRecords(await grist.docApi.fetchTable('Cycles'));
+            } catch (e) {
+                cycle = [];
+            }
+            console.log("debug 4")
+            gristReady = true;
+            rebuildChildrenCache();
+            try {
+                statusCfg = await TF.loadStatusConfig(grist, 'Tasks', 'statut', tasks.map(t => t && t.statut));
+            } catch (e) {}
+            updateFilterMenus();
+            render();
+        }
 
         // ═══════════════════════════════════════════════════════════════════════
         // FILTERS
